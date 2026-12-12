@@ -4,7 +4,32 @@ const form = document.querySelector("#team-form");
 const message = document.querySelector("#message");
 const teamList = document.querySelector("#team-list");
 
-const teams = [];
+const STORAGE_KEY = "campus-cup-teams";
+
+function loadTeams() {
+  try {
+    const stored = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    if (!Array.isArray(stored)) {
+      return [];
+    }
+
+    return stored.filter(
+      (team) =>
+        team &&
+        typeof team.name === "string" &&
+        Array.isArray(team.players) &&
+        team.players.length === 5 &&
+        team.players.every((player) => typeof player === "string")
+    );
+  } catch {
+    return [];
+  }
+}
+
+const teams = loadTeams();
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -82,6 +107,16 @@ form.addEventListener("submit", (event) => {
   }
 
   teams.push({ name, players });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(teams));
+    } catch {
+        teams.pop();
+        showMessage(
+        "Не вдалося зберегти заявку. Перевірте налаштування сховища браузера.",
+        true
+    );
+  return;
+}
   renderTeams();
   form.reset();
   showMessage("Заявку подано на розгляд.");
