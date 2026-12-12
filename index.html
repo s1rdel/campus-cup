@@ -28,7 +28,38 @@
       </p>
     </section>
 
-    <!-- Team registration will be added in a feature branch. -->
+    <section>
+  <h2>Реєстрація команди</h2>
+
+  <form id="team-form">
+    <label for="team-name">Назва команди</label>
+    <input
+      id="team-name"
+      name="teamName"
+      maxlength="50"
+      required
+    >
+
+    <label for="players">Гравці - кожен з нового рядка</label>
+    <textarea
+      id="players"
+      name="players"
+      placeholder="Player1&#10;Player2&#10;Player3&#10;Player4&#10;Player5"
+      required
+    ></textarea>
+
+    <button type="submit">Подати заявку</button>
+    <p id="message" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<section>
+  <h2>Подані заявки</h2>
+  <p>Подання заявки не означає її схвалення організатором.</p>
+  <div id="team-list">
+    <p>Заявок поки немає.</p>
+  </div>
+</section>
 
     <section>
       <h2>Розклад матчів</h2>
