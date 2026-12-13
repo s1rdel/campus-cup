@@ -6,6 +6,7 @@
   <title>Campus Cup</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script src="schedule.js" defer></script>
 </head>
 <body>
   <header>
@@ -61,10 +62,27 @@
   </div>
 </section>
 
-    <section>
-      <h2>Розклад матчів</h2>
-      <p>Розклад буде додано після формування списку команд.</p>
-    </section>
+    
+<section>
+    <h2>Розклад матчів</h2>
+    <p>Демонстраційний розклад першого раунду.
+        Часовий пояс - Europe/Kyiv.
+        Пари команд будуть визначені після схвалення заявок.</p>
+    <div class="schedule-wrapper">
+        <table class="schedule-table">
+            <caption>Перший раунд Campus Cup</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Матч</th>
+                    <th scope="col">Команди</th>
+                    <th scope="col">Дата</th>
+                    <th scope="col">Час початку</th>
+                </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+        </table>
+    </div>
+</section>
   </main>
 
   <footer>
